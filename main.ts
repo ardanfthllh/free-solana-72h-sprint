@@ -1,4 +1,5 @@
 // Free Solana 72h sprint bot: selective momentum rider, cash in chop.
+// Guard: deterministic offline decisions only; no network, no randomness.
 //
 // Why this shape, in one paragraph: the scored window is only 72 hourly
 // bars, seven Solana names, long only, at most 25% of equity in one name,
