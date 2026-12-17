@@ -51,3 +51,16 @@ The grader runs `node main.ts` (Node 22.18+ strips the TypeScript
 types) and speaks the `agent-fun/bars-replay/v1` protocol over
 stdin/stdout: a `hello` line, one `batch` of hourly bars at a time,
 and one reply of `orders` per batch.
+
+## Local validation
+
+Graded locally against the kit's dev window with
+`node cli/makefun.mjs grade-local --kit . --bot <repo> --driver process`
+(docker is not available on the build machine): status finished,
+guardrails met (29 trades over 5 symbols, max drawdown 3.14%, 0
+rejected orders), net PnL −134.68 USDC on the dev window versus
+−869.34 USDC for the buy-and-hold baseline on the same window, and
+the L1 regrade reproduced the action log byte for byte, confirming
+determinism. The dev window is a falling tape, so the result mainly
+exercises the abstention edge; it is not a promise about the final
+forward window.
